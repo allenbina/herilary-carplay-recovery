@@ -1,0 +1,11 @@
+# Third-party downloads (use scripts/fetch-assets.sh to recreate)
+downloads/
+# Your own device data: flash dumps contain keys, MACs and other identifiers
+backups/
+extracted/
+analysis/work/
+logs/
+*.bin
+*.img
+*.sunxi
+*.zip
