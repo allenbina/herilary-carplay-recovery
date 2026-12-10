@@ -26,3 +26,13 @@ Related prior art:
 - [Hackaday: reverse engineering an F133D1S device](https://hackaday.io/project/205793-reverse-engineering-f133d1s-device): a related Allwinner head unit with unprotected, easily read SPI flash.
 
 Hints in our firmware (unverified): USB gadget modes `adb`, `rndis`, `mtp` and mass storage, and an `RTSP-` hotspot setting for streaming dashcam video. Whether any of these is reachable on a real unit has not been tested. Any custom-use work means writing to the overlay, so it is a separate project that needs explicit approval after the CarPlay fix.
+
+## Offline comparison: public M35 image vs. our dump (2026-12-09)
+
+Image: `T86B1_1026_1600X600M35_CPAPAAMC_20240605_V1_SH_BLACKBOXMYCAR.img` (22.7 MB, sha256 `b3861ca8…fc8c0`), from the public Google Drive folder linked in the XDA thread "T86B1 Wireless Android Auto / Carplay Display Firmware Flash". It was unpacked read-only. Nothing was flashed.
+
+- **DHCP bug is still there.** `udhcpd.conf` is byte-identical to ours, with `option lease 30` before `option lease 864000`, even though the image was built in May 2024. The newer firmware did not fix it.
+- **Different CarPlay stack.** Our firmware uses `lylinkapp`. This image ships `tclink` (`ModuleCarplay`, `ModuleAirplay`, `libAirPlay.so`), and `tc_daemon` can start either stack (`START-TCLINKAPP` and `START-LYLINKAPP`). A stack swap would be consistent with EV Sportline's claim that the 20240123 build fixes iOS 17.2+, but that is not proven, and the 20240123 image itself has not been seen.
+- **Different flash layout.** Same `board=tccdr` and `patch=tccdr-1600x600m35_cpapaamc`, but the git branch is `t86b1_1026`, and not `t86b_1026` as ours is. The partition table differs: rootfs 2432 KiB (ours 2624), extend 9216 KiB (ours 9024). Forum posts say T86B1 and T86BA use different layouts, and this agrees. Do not flash this image on our unit.
+- **Smaller script change.** `S12app` gains `overcommit_memory=1`, a watchdog switch and a 2024 clock floor.
+- **Forum fixes.** Nobody in the thread reports fixing a "CarPlay won't start" problem. Updates are discussed for other issues such as clock bugs and iOS 26 compatibility.
