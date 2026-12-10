@@ -27,11 +27,14 @@ Settings > Wi-Fi: is `CARLINK-xxxxxx` the checked network?
 
 ## 3. Joined `CARLINK-…`, but no CarPlay
 
-Tap the (i) next to `CARLINK-…` and read the **IP address**.
+**iOS does not show an IP address for this network.** Its (i) page for a CarPlay network only shows "Check For Internet Access" and "Manage CarPlay" (confirmed 2026-12-09), and there is no Configure IP option. Read the IP another way:
+
+- **Shortcuts app (built in):** new shortcut > add the action **Get Network Details** (choose Wi-Fi, then IP Address) > add **Show Result** > run it while joined to `CARLINK`. Or use a network-info app such as Fing.
+- **Laptop:** join `CARLINK` from a laptop and read its own address with `ipconfig` / `ip a`. This also shows whether the display's DHCP is handing out addresses at all.
 
 | IP | Meaning | Do |
 |---|---|---|
-| **`169.254.x.x` or blank** | DHCP failed. This points at the confirmed 30-second lease bug. | Record it. Try the static IP: Configure IP > Manual, address `192.168.43.176`, mask `255.255.255.0`, router `192.168.43.1`. If CarPlay starts, DHCP is involved. |
+| **`169.254.x.x` or none** | DHCP failed. This points at the confirmed 30-second lease bug. | Record it. A static IP is probably **not** settable on a CarPlay network from the phone, so this case needs the display fix. |
 | **`192.168.43.x`** | Network is fine; the display's CarPlay software is not starting a session. | Go to step 4. |
 
 ## 4. Phone side, cheapest first
