@@ -4,7 +4,7 @@ Notes and a worked plan for backing up, then investigating, an inexpensive stand
 It is branded Herilary and part of the **T86** family, probably on an Allwinner V536 or V831 running TinaLinux with SPI-NOR flash.
 The symptom is that CarPlay intermittently fails to start, even though Bluetooth and Wi-Fi both show connected on the iPhone.
 
-> **Status:** preparation done, hardware work not started. Everything marked "suspected" in [HANDOFF.md](HANDOFF.md) is unverified.
+> **Status:** recovery card written and the display enumerates in FEL mode (`1f3a:efe8`). Next step: `sunxi-fel` from Linux, see HANDOFF-LINUX.md. Everything marked "suspected" in [HANDOFF.md](HANDOFF.md) is unverified.
 > Work from a backup of **your own** unit. Different variants are not interchangeable, and a bad flash can brick the display.
 
 ## Contents
@@ -13,6 +13,7 @@ The symptom is that CarPlay intermittently fails to start, even though Bluetooth
 |---|---|
 | [HANDOFF.md](HANDOFF.md) | Full task brief: goals, safety rules, phases 1-9 (a brief written for an AI/engineering assistant, readable by humans) |
 | [FIRMWARE.md](FIRMWARE.md) | Where to get tools and reference firmware, and why they are linked, not committed |
+| [HANDOFF-LINUX.md](HANDOFF-LINUX.md) | Where we stopped: FEL mode confirmed, ready to run `sunxi-fel` from Linux |
 | `scripts/fetch-assets.sh` | Downloads the pinned tools and reference images into `downloads/` and verifies SHA-256 |
 
 ## Quick start
