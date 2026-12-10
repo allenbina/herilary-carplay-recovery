@@ -4,6 +4,11 @@ The goal is to find out **why** it fails, not to make it work again. A fix hides
 Part 2 are probes: one change at a time, each answering a specific question. Nothing here asks you to reset or re-pair anything.
 "Forget This Car" is deliberately not used.
 
+## Two different failures. Part 1 tells them apart.
+
+- **Failure A: the phone is on another network** (home Wi-Fi checked, `CARLINK-…` not joined). Seen 2026-12-09. Tapping `CARLINK-…` fixed it, so the display is healthy in this case.
+- **Failure B: Bluetooth connected AND the phone is on `CARLINK-…`, but no CarPlay appears.** This is the failure in the original handoff and the usual one. Joining `CARLINK` does nothing, because the phone is already on it, so the display's CarPlay service or the session setup is suspect. **This is the case that justifies the display logging plan.** Part 1 items 2, 3, 4 and 5 are what separate B from A, and probes 4 and 5 below are the ones that matter for B.
+
 ## Part 1: record the failing state (no changes)
 
 Do all of these before touching anything. Screenshots and photos are best; the timestamps matter.
