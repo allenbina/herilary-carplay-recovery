@@ -1,70 +1,45 @@
-# TODO: when CarPlay won't start
+# When CarPlay won't start: diagnose first, fix later
 
-Work top to bottom and stop at the first step that fixes it. **Don't power-cycle the display until step 5**, because that wipes the evidence. Each step says what the result means, so a failure teaches us something.
+The goal is to find out **why** it fails, not to make it work again. A fix hides the evidence, so collect everything in Part 1 first.
+Part 2 are probes: one change at a time, each answering a specific question. Nothing here asks you to reset or re-pair anything.
+"Forget This Car" is deliberately not used.
 
-## 0. Capture the state (30 seconds)
+## Part 1: record the failing state (no changes)
 
-- Screenshot **Settings > Wi-Fi** (shows which network is checked).
-- Photo of the display screen (is it on the "Apple CarPlay" guide page?).
-- Note the time, where the car/display is, and whether a **call, message or notification** arrived while connecting.
+Do all of these before touching anything. Screenshots and photos are best; the timestamps matter.
 
-## 1. Is the phone on the display's Wi-Fi?
-
-Settings > Wi-Fi: is `CARLINK-xxxxxx` the checked network?
-
-| Result | Meaning | Do |
+| # | Capture | Why it matters |
 |---|---|---|
-| **A different network is checked** (home, work, anything) | The phone did not switch during the Bluetooth handoff. The display is fine (confirmed 2026-12-09). | Tap `CARLINK-…` to join it. If CarPlay starts, record the competing network. Fix idea: Settings > Wi-Fi > (i) on that network > turn off **Auto-Join**. |
-| **No network checked / Wi-Fi off** | Phone Wi-Fi was off, so there was nothing to join. | Turn Wi-Fi on. If it joins `CARLINK` and CarPlay starts, record it. |
-| **`CARLINK-…` is checked** | The phone joined. Go to step 3. | |
-| **`CARLINK-…` is not in the list at all** | The display's hotspot is not broadcasting. Go to step 2. | |
+| 1 | **Time**, and how long since the display powered on and since you got in or started connecting | Separates a cold-boot problem from a resumed-session problem |
+| 2 | **Photo of the display screen.** Which page is shown (guide page, call, music)? Any status text? What audio is coming out? | Shows how far the display's software got |
+| 3 | **Screenshot of Settings > Wi-Fi.** Which network has the checkmark? Is `CARLINK-…` listed, and under which heading? | Shows whether the display's hotspot exists and where the phone is connected |
+| 4 | **Screenshot of Settings > Bluetooth.** Is the display listed as Connected? | Shows whether the Bluetooth half worked |
+| 5 | **Screenshot of Settings > General > CarPlay.** Is the display listed? | Shows whether the phone still has the CarPlay pairing |
+| 6 | **Other known networks in range** (visible in the Wi-Fi list, or note the location: home, work, driveway) | Tests the "phone prefers another network" theory |
+| 7 | **Phone events in the last minute:** call, message, notification, screen lock or unlock, Low Power Mode, Airplane Mode toggled | Tests the "something interrupted the handoff" theory |
+| 8 | **Is it the first drive after a long gap, or after a recent one?** | Weeks-between-failures suggests state going stale |
 
-## 2. Hotspot missing from the list (display-side fault)
+## Part 2: probes (one change at a time, record each result)
 
-1. Wait 60 seconds, pull down on the Wi-Fi list to refresh.
-2. On the display, is it on the "Apple CarPlay" guide page with Bluetooth connected? Note which.
-3. Still missing: this is a real display fault. Record it, then go to step 5. **This case is the one that justifies turning on logging** (see "When to escalate").
+Wait between probes and don't power-cycle the display until the end. Write what happened after each.
 
-## 3. Joined `CARLINK-…`, but no CarPlay
-
-**iOS does not show an IP address for this network.** Its (i) page for a CarPlay network only shows "Check For Internet Access" and "Manage CarPlay" (confirmed 2026-12-09), and there is no Configure IP option. Read the IP another way:
-
-- **Shortcuts app (built in):** new shortcut > add the action **Get Network Details** (choose Wi-Fi, then IP Address) > add **Show Result** > run it while joined to `CARLINK`. Or use a network-info app such as Fing.
-- **Laptop:** join `CARLINK` from a laptop and read its own address with `ipconfig` / `ip a`. This also shows whether the display's DHCP is handing out addresses at all.
-
-| IP | Meaning | Do |
-|---|---|---|
-| **`169.254.x.x` or none** | DHCP failed. This points at the confirmed 30-second lease bug. | Record it. A static IP is probably **not** settable on a CarPlay network from the phone, so this case needs the display fix. |
-| **`192.168.43.x`** | Network is fine; the display's CarPlay software is not starting a session. | Go to step 4. |
-
-## 4. Phone side, cheapest first
-
-1. Settings > Bluetooth > (i) next to the display > **Disconnect**, then **Connect** again.
-2. If a call or notification was involved, end it and wait 30 seconds.
-3. Settings > General > CarPlay > the display > confirm it is listed. **Do not forget it yet.**
-
-## 5. Reset the display
-
-Unplug its USB-C power for 5 seconds, plug it back in, wait for boot. Note whether CarPlay starts by itself and how long it took.
-
-## 6. Forgetting the car: avoid
-
-The owner wants to avoid **Forget This Car** and re-pairing. Don't suggest it. If steps 1-5 all fail, record that and go to "When to escalate" below, which means looking at the display and not wiping the phone's pairing.
+1. **Wait 3 minutes without touching anything.** Does it connect by itself? How long did it take? (Earlier reports: sometimes minutes.)
+2. **Tap `CARLINK-…` in the Wi-Fi list.** If CarPlay starts, the display's hotspot and CarPlay software are proven good, and the problem is the phone not switching networks. (Result on 2026-12-09: this worked.)
+3. **If `CARLINK-…` was missing in Part 1:** pull down to refresh the list twice, 30 seconds apart. Still missing means the display's hotspot is down, which points at the display. Record it.
+4. **If you're joined to `CARLINK` and no CarPlay:** read the phone's IP with the Shortcuts "Get Network Details" action (iOS hides it on the network's (i) page). `169.254.x.x` or none means the display never answered DHCP. `192.168.43.x` means the network is fine.
+5. **Optional, laptop:** join `CARLINK-…` from a laptop and check whether the display advertises Bonjour services (`dns-sd -B _carplay-ctrl._tcp` or `avahi-browse -a`). Nothing advertised during a failure suggests the CarPlay service is stuck.
+6. **Last: unplug the display's USB-C power for 5 seconds and plug it back in.** Record whether CarPlay starts and how long it took.
 
 ## Record every failure
 
-Add a line to the table below (or to `PLAN-DIAGNOSTICS.md`'s observation log): date, step that fixed it, what was different (known network nearby, call, location), screenshots.
+| Date | Where | Competing network? | Event before it? | Part 1 notes | Probe that changed it | Notes |
+|---|---|---|---|---|---|---|
+| 2026-12-09 | Home | Home Wi-Fi was checked | Incoming call while connecting | Display on guide page, Bluetooth connected, call audio playing, `CARLINK-…` listed as Known Network | Probe 2 (tap `CARLINK`) | Display side proven good |
 
-| Date | Where | Competing network? | Call/notification? | Fixed at step | Notes |
-|---|---|---|---|---|---|
-| 2026-12-09 | Home | Home Wi-Fi was checked | Incoming call | 1 | Manual tap on `CARLINK` joined and CarPlay started |
-
-## When to escalate to the display logging plan
+## When to look at the display itself
 
 Turn on the display's logging (see `PLAN-DIAGNOSTICS.md`, Step 2, needs explicit approval) only if:
 
-- Step 1 does **not** fix it on **three** separate failures, or
-- the hotspot is missing from the Wi-Fi list (step 2), or
-- you get `192.168.43.x` and still no CarPlay (step 3/4) more than once.
-
-Before that, if you can, check from a laptop joined to `CARLINK` whether the display advertises its CarPlay Bonjour service during a failure (Step 1 of the plan).
+- `CARLINK-…` is missing from the Wi-Fi list at a failure (probe 3), or
+- the phone joins `CARLINK` with a good address and CarPlay still doesn't start, more than once, or
+- the failures stop matching the "phone didn't switch networks" pattern.
