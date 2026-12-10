@@ -36,3 +36,9 @@ Image: `T86B1_1026_1600X600M35_CPAPAAMC_20240605_V1_SH_BLACKBOXMYCAR.img` (22.7 
 - **Different flash layout.** Same `board=tccdr` and `patch=tccdr-1600x600m35_cpapaamc`, but the git branch is `t86b1_1026`, and not `t86b_1026` as ours is. The partition table differs: rootfs 2432 KiB (ours 2624), extend 9216 KiB (ours 9024). Forum posts say T86B1 and T86BA use different layouts, and this agrees. Do not flash this image on our unit.
 - **Smaller script change.** `S12app` gains `overcommit_memory=1`, a watchdog switch and a 2024 clock floor.
 - **Forum fixes.** Nobody in the thread reports fixing a "CarPlay won't start" problem. Updates are discussed for other issues such as clock bugs and iOS 26 compatibility.
+
+## Changing the boot logo
+
+The boot screen is a 1600x600 JPEG in the 128 KiB `bootlogo` partition. `sdvcam` contains `boot_logo.jpg`, `/dev/by-name/bootlogo` and the message "Logo update completed!", and EV Sportline's instructions describe the same SD-card method: copy `boot_logo.jpg` to the root of a FAT32/exFAT card, insert it with the display off, power on and wait for the completion message. The display rewrites its own logo partition (a small flash write). Keep the file under 128 KiB.
+
+`assets/boot_logo.jpg` is a ready 1600x600 logo (113,530 bytes). The original vendor logo is not committed; it is in the flash backup.
