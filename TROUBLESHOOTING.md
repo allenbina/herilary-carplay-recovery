@@ -47,9 +47,9 @@ Settings > Wi-Fi: is `CARLINK-xxxxxx` the checked network?
 
 Unplug its USB-C power for 5 seconds, plug it back in, wait for boot. Note whether CarPlay starts by itself and how long it took.
 
-## 6. Last resort
+## 6. Forgetting the car: avoid
 
-Settings > General > CarPlay > the display > **Forget This Car**, then re-pair (the six-digit code appears only on manual re-pairing). Record that you had to do this, since it means the saved pairing was the problem.
+The owner wants to avoid **Forget This Car** and re-pairing. Don't suggest it. If steps 1-5 all fail, record that and go to "When to escalate" below, which means looking at the display and not wiping the phone's pairing.
 
 ## Record every failure
 
