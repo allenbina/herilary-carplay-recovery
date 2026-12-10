@@ -42,3 +42,5 @@ Image: `T86B1_1026_1600X600M35_CPAPAAMC_20240605_V1_SH_BLACKBOXMYCAR.img` (22.7 
 The boot screen is a 1600x600 JPEG in the 128 KiB `bootlogo` partition. `sdvcam` contains `boot_logo.jpg`, `/dev/by-name/bootlogo` and the message "Logo update completed!", and EV Sportline's instructions describe the same SD-card method: copy `boot_logo.jpg` to the root of a FAT32/exFAT card, insert it with the display off, power on and wait for the completion message. The display rewrites its own logo partition (a small flash write). Keep the file under 128 KiB.
 
 `assets/boot_logo.jpg` is a ready 1600x600 logo (113,530 bytes). The original vendor logo is not committed; it is in the flash backup.
+
+**Result (2026-12-09):** the 113,530-byte `assets/boot_logo.jpg`, copied to the root of an existing FAT32 card without formatting, did **not** take on the first boot with the card inserted. It **took on the second boot**, with no size problem. So the size limit is not an issue at that size, and the update may need a second boot. The original vendor logo is still in the flash backup.
