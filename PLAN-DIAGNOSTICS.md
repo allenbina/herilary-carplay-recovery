@@ -60,3 +60,16 @@ Preferred, in order:
 
 - Step 1 shows CarPlay services advertised and the phone failing anyway: the problem is on the iPhone side (pairing or wireless-CarPlay state), and device logging may not be needed.
 - The EV Sportline M35 image arrives: diff `lylinkapp` against ours before spending effort on logs. See `RESEARCH.md` for why a stack change is plausible.
+
+## Observation log
+
+### 2026-12-09 evening: a live failure, resolved from the phone side
+
+- **Symptom:** display on its "Apple CarPlay" guide page, Bluetooth connected, call audio playing through the display (a call arrived while connecting), no CarPlay session.
+- **Phone Wi-Fi list:** the phone was **joined to the home network**. The display's hotspot (`CARLINK-xxxxxx`) was listed in range under "Known Network", and iOS describes it as the network used to connect CarPlay wirelessly.
+- **Action:** tapping the display's hotspot in Settings > Wi-Fi joined it with no password prompt, and **CarPlay started immediately**.
+- **Conclusion so far:** the display's hotspot, DHCP and CarPlay software all worked. The phone had not switched from the home network to the display's hotspot during the Bluetooth handoff. This failure is on the phone/handoff side, not a stuck display service, so the `mdnsd`/app-hang hypotheses were not needed here.
+- **Not yet known:** whether in-car failures (no home Wi-Fi in range) have the same cause. A known network near where the car is parked (home, work, a garage) would produce the same behavior and would explain failures that come and go. The incoming call during connection is a second possible factor.
+- **Consequence:** no change to the display is warranted from this evidence. Do not enable logging or flash anything yet.
+
+Next time it fails, before doing anything else, take a screenshot of Settings > Wi-Fi and note which network is checked, whether a call or notification arrived, and where the car was.
