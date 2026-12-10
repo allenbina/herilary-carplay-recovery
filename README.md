@@ -14,6 +14,7 @@ The symptom is that CarPlay intermittently fails to start, even though Bluetooth
 | [HANDOFF.md](HANDOFF.md) | Full task brief: goals, safety rules, phases 1-9 (a brief written for an AI/engineering assistant, readable by humans) |
 | [FIRMWARE.md](FIRMWARE.md) | Where to get tools and reference firmware, and why they are linked, not committed |
 | [HANDOFF-LINUX.md](HANDOFF-LINUX.md) | Where we stopped: FEL mode confirmed, ready to run `sunxi-fel` from Linux |
+| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Step-by-step checklist for when CarPlay will not start, with a failure log |
 | [RESEARCH.md](RESEARCH.md) | Side questions: who makes the white-label unit, and has anyone repurposed it |
 | `scripts/fetch-assets.sh` | Downloads the pinned tools and reference images into `downloads/` and verifies SHA-256 |
 
